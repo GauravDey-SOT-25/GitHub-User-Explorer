@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Developer Profile</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="top-band" aria-labelledby="appTitle">
+        <div class="top-band__inner">
+          <div class="brand-lockup">
+            <span class="brand-mark" aria-hidden="true">GH</span>
+            <div>
+              <p class="eyebrow">Developer intelligence</p>
+              <h1 id="appTitle">GitHub Profile Explorer</h1>
+            </div>
+          </div>
+
+          <form class="search-form" id="searchForm" autocomplete="off">
+            <label class="sr-only" for="usernameInput">GitHub username</label>
+            <input
+              id="usernameInput"
+              name="username"
+              type="search"
+              placeholder="Search username, @handle, or GitHub URL"
+              spellcheck="false"
+              required
+            />
+            <button type="submit" id="searchButton">Search</button>
+          </form>
+
+          <div class="sample-row" aria-label="Sample GitHub profiles">
+            <button type="button" class="sample-chip" data-username="torvalds">torvalds</button>
+            <button type="button" class="sample-chip" data-username="gaearon">gaearon</button>
+            <button type="button" class="sample-chip" data-username="addyosmani">addyosmani</button>
+          </div>
+
+          <p class="quota-notice" id="quotaNotice" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="state-panel" id="statePanel" aria-live="polite">
+        <div class="state-panel__icon" aria-hidden="true">/</div>
+        <h2>Search a GitHub username</h2>
+        <p>Profiles, repositories, sorting, language mix, and API quota status appear here.</p>
+      </section>
+
+      <section class="profile-section is-hidden" id="profileSection" aria-label="GitHub profile">
+        <div class="profile-card">
+          <img class="avatar" id="avatar" src="" alt="" />
+          <div class="profile-main">
+            <div class="profile-title-row">
+              <div>
+                <p class="profile-handle" id="profileHandle"></p>
+                <h2 id="profileName"></h2>
+              </div>
+              <a class="github-link" id="githubLink" href="#" target="_blank" rel="noreferrer">View GitHub</a>
+            </div>
+            <p class="bio" id="profileBio"></p>
+            <div class="profile-meta" id="profileMeta"></div>
+          </div>
+        </div>
+
+        <div class="stats-grid" aria-label="Profile statistics">
+          <article class="stat-tile">
+            <span id="followersCount">0</span>
+            <p>Followers</p>
+          </article>
+          <article class="stat-tile">
+            <span id="followingCount">0</span>
+            <p>Following</p>
+          </article>
+          <article class="stat-tile">
+            <span id="publicReposCount">0</span>
+            <p>Public repos</p>
+          </article>
+          <article class="stat-tile">
+            <span id="loadedReposCount">0</span>
+            <p>Repos loaded</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="insights-section is-hidden" id="insightsSection">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Repository insight</p>
+            <h2>Language breakdown</h2>
+          </div>
+          <p class="subtle" id="repoScopeNote"></p>
+        </div>
+        <div class="language-panel" id="languagePanel"></div>
+      </section>
+
+      <section class="repos-section is-hidden" id="reposSection" aria-labelledby="reposTitle">
+        <div class="section-heading repos-heading">
+          <div>
+            <p class="eyebrow">Public repositories</p>
+            <h2 id="reposTitle">Repositories</h2>
+          </div>
+          <label class="sort-control" for="sortSelect">
+            <span>Sort</span>
+            <select id="sortSelect">
+              <option value="updated">Recently updated</option>
+              <option value="stars">Most stars</option>
+              <option value="name">Name A-Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="repo-grid" id="repoGrid"></div>
+      </section>
+    </main>
+
+    <template id="repoTemplate">
+      <article class="repo-card">
+        <div class="repo-card__top">
+          <a class="repo-name" target="_blank" rel="noreferrer"></a>
+          <span class="language-badge"></span>
+        </div>
+        <p class="repo-description"></p>
+        <dl class="repo-stats">
+          <div>
+            <dt>Stars</dt>
+            <dd class="repo-stars"></dd>
+          </div>
+          <div>
+            <dt>Forks</dt>
+            <dd class="repo-forks"></dd>
+          </div>
+          <div>
+            <dt>Updated</dt>
+            <dd class="repo-updated"></dd>
+          </div>
+        </dl>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
